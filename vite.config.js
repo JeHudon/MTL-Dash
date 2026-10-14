@@ -16,6 +16,7 @@ export default defineConfig({
                 rewrite: (path) => path.replace(/^\/api/, ""),
             },
         },
+        allowedHosts: ['magnetica.ca', 'www.magnetica.ca'],
     },
     preview: {
         proxy: {
@@ -26,5 +27,6 @@ export default defineConfig({
                 rewrite: (path) => path.replace(/^\/api/, ""),
             },
         },
+        allowedHosts: ['magnetica.ca', 'www.magnetica.ca'],
     },
 });

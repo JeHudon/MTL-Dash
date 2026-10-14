@@ -1,3 +1,4 @@
+name: mtl-dash
 services:
   mtl-dash:
     build: .
@@ -7,3 +8,9 @@ services:
     environment:
       - IS_DOCKER=true
     restart: unless-stopped
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
