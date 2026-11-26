@@ -2,7 +2,7 @@
 
 Tableau de bord des Canadiens de Montréal — scores en direct, statistiques, roster, et plus.
 
-🌐 **[mtl-dash.hudonj18.workers.dev](https://mtl-dash.hudonj18.workers.dev/)** · Hébergé gratuitement sur Cloudflare
+🌐 **[magnetica.ca](https://magnetica.ca/)** · Hébergé sur un homelab
 
 ---
 
