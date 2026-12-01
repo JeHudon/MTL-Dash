@@ -55,7 +55,7 @@ function Dash() {
 
     return (
         <div className="backsplash">
-            <img src="/Images/more1.PNG" alt="" className="back" />
+            <img src="/Images/real-backsplash.PNG" alt="" className="back" />
             <div className="scoreboard">
                 <div className="scoreboard-content">
                     <div className="section">
