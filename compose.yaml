@@ -1,7 +1,7 @@
 name: mtl-dash
 services:
   mtl-dash:
-    build: .
+    build: ./app
     container_name: mtl-dash
     ports:
       - "8080:4173"
