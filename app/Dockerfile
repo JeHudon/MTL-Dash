@@ -7,8 +7,6 @@ RUN npm install
 
 COPY . .
 
-ENV IS_DOCKER=true
-
 RUN npm run build
 
 EXPOSE 4173
