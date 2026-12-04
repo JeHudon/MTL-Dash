@@ -104,6 +104,7 @@ function GameCard({ game, location }) {
             {/* Date */}
             <div className="game-date">
                 {new Date(game.startTimeUTC).toLocaleDateString(locale, {
+                    weekday: "long",
                     month: "long",
                     day: "numeric",
                 })}
