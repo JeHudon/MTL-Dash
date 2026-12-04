@@ -8,6 +8,12 @@ export const translations = {
         schedule: "Schedule",
         standings: "Standings",
 
+        // --- In progress ---
+        ip_tag: "Intermission",
+        ip_title: "Resurfacing the ice",
+        ip_text: "This section is still in the works. Hang tight, it will be on the ice soon!",
+        ip_back: "Back to home",
+
         // --- General ---
         regular: "Regular Season",
         playoffs: "Playoffs",
@@ -158,6 +164,12 @@ export const translations = {
         stats: "Stats",
         schedule: "Calendrier",
         standings: "Classement",
+
+        // --- En cours ---
+        ip_tag: "Entracte",
+        ip_title: "On refait la glace",
+        ip_text: "Cette section est encore en préparation. Patience, elle arrive bientôt sur la patinoire!",
+        ip_back: "Retour à l'accueil",
 
         // --- General ---
         regular: "Régulière",

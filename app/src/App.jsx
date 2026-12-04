@@ -4,6 +4,7 @@ import Stats from "./pages/Stats/Stats.jsx";
 import Roster from "./pages/Roster/Roster.jsx";
 import Navbar from "./components/Navbar.jsx";
 import Standings from "./pages/Standings/Standings.jsx";
+import InProgress from "./components/InProgress.jsx";
 import { getCurrentSeason } from "./utils/season.js";
 
 const today = new Date().toLocaleDateString("fr-CA"); // AAAA-MM-JJ
@@ -19,6 +20,7 @@ const pages = (
         <Route path="roster/:season" element={<Roster />} />
         <Route path="standings" element={<Navigate to={`${today}/wildcard`} replace />} />
         <Route path="standings/:date/:format" element={<Standings />} />
+        <Route path="schedule" element={<InProgress />} />
     </>
 );
 

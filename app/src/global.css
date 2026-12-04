@@ -31,6 +31,11 @@
     font-size: clamp(0.75rem, 1.2vw, 1.4rem);
 }
 
+.nav-text.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
 .navbar-item a:hover {
     text-decoration: underline;
     text-decoration-color: #af1e2d;

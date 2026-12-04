@@ -1,0 +1,203 @@
+.in-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px 80px;
+}
+
+/* --- Patinoire --- */
+.rink {
+    --cycle: 8s;
+    position: relative;
+    width: min(640px, 100%);
+    aspect-ratio: 2.6 / 1;
+    border: 5px solid #192168;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #f4f9fc 0%, #e6f0f6 100%);
+    box-shadow:
+        inset 0 0 0 3px #fff,
+        0 18px 40px -18px rgba(25, 33, 104, 0.45);
+    overflow: hidden;
+    margin-bottom: 36px;
+}
+
+.rink-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-50%);
+}
+.red-line {
+    left: 50%;
+    width: 6px;
+    background: #af1e2d;
+}
+.blue-line {
+    width: 8px;
+    background: #192168;
+    opacity: 0.85;
+}
+.blue-line.left { left: 35%; }
+.blue-line.right { left: 65%; }
+.goal-line {
+    width: 2px;
+    background: #af1e2d;
+    opacity: 0.7;
+}
+.goal-line.left { left: 7%; }
+.goal-line.right { left: 93%; }
+
+.center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26%;
+    aspect-ratio: 1;
+    border: 2px solid #192168;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+}
+.center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #192168;
+    transform: translate(-50%, -50%);
+}
+
+/* Glace fraîche laissée derrière la Zamboni (elle roule de gauche à droite) */
+.fresh-ice {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(214, 238, 255, 0.75) 50%,
+        rgba(255, 255, 255, 0.85) 100%
+    );
+    backdrop-filter: saturate(1.4);
+    animation: resurface var(--cycle) ease-in-out infinite;
+}
+.fresh-ice::after {
+    /* reflet qui glisse sur la glace neuve */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.9) 45%,
+        transparent 60%
+    );
+    background-size: 250% 100%;
+    animation: shine 2.5s linear infinite;
+}
+
+.zamboni {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 22%;
+    transform: translate(0, -55%);
+    filter: drop-shadow(0 6px 4px rgba(25, 33, 104, 0.25));
+    animation:
+        drive var(--cycle) ease-in-out infinite,
+        bump 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes resurface {
+    0% { width: 0; opacity: 1; }
+    75% { width: 100%; opacity: 1; }
+    92% { width: 100%; opacity: 0; }
+    100% { width: 0; opacity: 0; }
+}
+
+@keyframes drive {
+    0% { left: -22%; }
+    75% { left: 100%; }
+    100% { left: 100%; }
+}
+
+@keyframes bump {
+    from { margin-top: 0; }
+    to { margin-top: 2px; }
+}
+
+@keyframes shine {
+    from { background-position: -100% 0; }
+    to { background-position: 150% 0; }
+}
+
+/* --- Texte --- */
+.in-progress-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(175, 30, 45, 0.1);
+    color: #af1e2d;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.in-progress-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    color: #192168;
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+.in-progress-text {
+    max-width: 440px;
+    color: #4a4f6a;
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+}
+
+.in-progress-button {
+    background: #af1e2d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    padding: 0 22px;
+    height: 46px;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+.in-progress-button:hover,
+.in-progress-button:focus-visible {
+    background: #8e1724;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fresh-ice,
+    .fresh-ice::after,
+    .zamboni {
+        animation: none;
+    }
+    .fresh-ice { width: 55%; }
+    .zamboni { left: 55%; }
+}
+
+@media (max-width: 500px) {
+    .in-progress {
+        padding: 30px 12px 50px;
+    }
+    .rink {
+        border-width: 4px;
+        margin-bottom: 26px;
+    }
+}

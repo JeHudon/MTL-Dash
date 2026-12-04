@@ -1,6 +1,6 @@
 import { useLocale } from "../context/LocaleContext.jsx";
 import { useTranslation } from "../i18n.js";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useState } from "react";
 
 function Navbar() {
@@ -15,6 +15,7 @@ function Navbar() {
         { to: "/roster", label: t("team") },
         { to: "/stats", label: t("stats") },
         { to: "/standings", label: t("standings") },
+        { to: "/schedule", label: t("schedule") },
     ];
 
     return (
@@ -45,15 +46,11 @@ function Navbar() {
                 <div className="navbar-start">
                     {links.map(({ to, label }) => (
                         <div className="navbar-item" key={to}>
-                            <Link className="nav-text" to={localePath(to)} onClick={closeMenu}>
+                            <NavLink className="nav-text" to={localePath(to)} end={to === "/"} onClick={closeMenu}>
                                 {label}
-                            </Link>
+                            </NavLink>
                         </div>
                     ))}
-                    {/* Horaire : pas encore de route */}
-                    <div className="navbar-item">
-                        <a className="nav-text">{t("schedule")}</a>
-                    </div>
                 </div>
 
                 <div className="navbar-end">
